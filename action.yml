@@ -1,0 +1,33 @@
+name: 'FixGraph'
+description: 'Search FixGraph for verified fixes when your build fails'
+branding:
+  icon: 'search'
+  color: 'blue'
+
+inputs:
+  error:
+    description: 'Error message or build output to search for'
+    required: false
+  github-token:
+    description: 'GitHub token for posting PR comments'
+    required: false
+    default: ${{ github.token }}
+  fixgraph-key:
+    description: 'FixGraph API key (optional, enables write access)'
+    required: false
+  max-results:
+    description: 'Maximum number of results to show'
+    required: false
+    default: '3'
+
+outputs:
+  fix-found:
+    description: 'Whether a fix was found (true/false)'
+    value: ${{ steps.search.outputs.fix-found }}
+  fix-url:
+    description: 'URL of the best matching fix'
+    value: ${{ steps.search.outputs.fix-url }}
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
